@@ -62,10 +62,21 @@
 
 {#key route}
   <main class="shell" in:fade={{ duration: 240 }} out:fade={{ duration: 180 }}>
+    <header class="hud">
+      <div>
+        <p class="hud-kicker">Hex &amp; Counter Companion</p>
+        <p class="hud-title">Battles Of</p>
+      </div>
+      <div class="hud-tags">
+        <span>Theater: North America</span>
+        <span>Mode: Browse</span>
+      </div>
+    </header>
+
     {#if route === 'home'}
-      <section class="home-view">
+      <section class="home-view panel">
         <header class="header">
-          <p class="eyebrow">Battle Explorer</p>
+          <p class="eyebrow">Campaign Select</p>
           <h1>Choose a conflict to begin</h1>
         </header>
 
@@ -88,10 +99,13 @@
         </div>
       </section>
     {:else if selectedBattle}
-      <section class="detail-view">
+      <section class="detail-view panel">
         <button class="back-button" type="button" on:click={goHome}>← Back to home</button>
         <div class="detail-card">
-          <div class="placeholder-image detail-image" style={`--card-image: ${selectedBattle.image};`}></div>
+          <div
+            class="placeholder-image detail-image"
+            style={`--card-image: ${selectedBattle.image};`}
+          ></div>
           <div class="detail-copy">
             <p class="card-years">{selectedBattle.years}</p>
             <h1>{selectedBattle.title}</h1>
@@ -100,7 +114,7 @@
         </div>
       </section>
     {:else}
-      <section class="detail-view">
+      <section class="detail-view panel">
         <button class="back-button" type="button" on:click={goHome}>← Back to home</button>
         <h1>Page not found</h1>
       </section>
